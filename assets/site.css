@@ -150,5 +150,4 @@ a.contact-card:hover{transform:translateY(-5px);border-color:#8aaed9;box-shadow:
  .contact-card strong{font-size:16px}
 }
 
-/* CV actions: desktop can view or download; mobile keeps download only */
-@media(max-width:680px){.cv-view-link{display:none!important}}
+/* CV view and download actions are available on desktop and mobile */
