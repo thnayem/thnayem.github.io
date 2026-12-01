@@ -80,3 +80,72 @@ a:focus-visible,button:focus-visible{outline:3px solid #8bb8f6;outline-offset:4p
 }
 @media(hover:none){.project-card:hover,.expertise-card:hover,.contact-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.project-card,.expertise-card,.contact-card,.button{transition:none!important}}
+
+
+/* Readability and contact-card composition */
+body{font-size:17px;line-height:1.78}
+.site-nav{font-size:14px;color:#d5deea}
+.eyebrow{font-size:11px}
+.hero-role{font-size:20px}
+.hero-lead{font-size:17px;color:#c1cede;line-height:1.9}
+.social-links{font-size:13px;color:#c0ccdc}
+.hero-bottom{font-size:10px;color:#a0b0c5}
+.panel-top{font-size:10px}
+.snapshot-label{font-size:14px;color:#c0ccdc}
+.snapshot-row{font-size:12px;color:#b7c5d7}
+.snapshot-row strong{color:#fff;font-weight:700}
+.panel-note{font-size:11px;color:#aebdd0}
+.about-copy{font-size:16px;color:#43536a;line-height:1.9}
+.large-copy{font-size:23px;line-height:1.6}
+.principle-list div{font-size:14px;color:#263950}
+.section-intro{font-size:15px;line-height:1.85;color:#bdc9d8}
+.section-light .section-intro{color:#53647a}
+.expertise-card h3{font-size:19px}
+.expertise-card p{font-size:14px;color:#c0ccdc;line-height:1.85}
+.expertise-card .chips span,.snapshot-tags span,.chips span{font-size:11px}
+.vendor-strip>span{font-size:10px}
+.vendor-strip strong{font-size:14px}
+.project-meta{font-size:10px}
+.project-content p{font-size:14px;color:#52647a;line-height:1.85}
+.text-link{font-size:13px}
+.timeline-date{font-size:10px}
+.timeline-item h3{font-size:21px}
+.timeline-org{font-size:13px;color:#c2cede}
+.timeline-item p:last-child{font-size:14px;color:#c1ccda;line-height:1.9}
+.leadership-item h3{font-size:18px}
+.leadership-item p{font-size:14px;color:#52647a;line-height:1.85}
+.scope-note{font-size:12px;color:#596a80}
+.credential-type{font-size:10px}
+.credential-block h3{font-size:19px}
+.credential-block p{font-size:14px;color:#c3cfde;line-height:1.8}
+.cv-banner p:not(.eyebrow){font-size:15px;color:#52647a;line-height:1.8}
+.button{font-size:14px}
+.footer-wrap>p,.footer-links{font-size:13px}
+.footer-bottom{font-size:11px}
+.contact-section .section-intro{max-width:430px}
+.contact-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:38px}
+.contact-card{grid-column:span 2;min-height:190px;padding:25px;gap:10px;border-radius:10px;background:linear-gradient(145deg,#fff 0%,#f7f9fc 100%);box-shadow:0 10px 28px rgba(23,35,56,.065)}
+.contact-card:nth-child(4){grid-column:2 / span 2}
+.contact-card:nth-child(5){grid-column:4 / span 2}
+.contact-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#e8f0fb;color:#315f9c;font-size:17px;font-weight:800;letter-spacing:0}
+.contact-label{font-size:10px;letter-spacing:.16em;color:#37669f}
+.contact-card strong{font-size:17px;font-weight:800;color:#14243a;line-height:1.4}
+.contact-card small{font-size:12px;color:#53647a;line-height:1.7}
+a.contact-card:hover{transform:translateY(-5px);border-color:#8aaed9;box-shadow:0 18px 38px rgba(23,35,56,.12)}
+@media(max-width:900px){
+ body{font-size:16px}
+ .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .contact-card,.contact-card:nth-child(4),.contact-card:nth-child(5){grid-column:auto}
+ .contact-card:nth-child(5){grid-column:1 / -1;max-width:calc(50% - 9px);width:100%;justify-self:center}
+}
+@media(max-width:680px){
+ .hero-lead{font-size:16px}
+ .about-copy{font-size:15px}
+ .large-copy{font-size:21px}
+ .section-intro{font-size:14px}
+ .expertise-card p,.project-content p,.timeline-item p:last-child,.leadership-item p,.credential-block p{font-size:14px}
+ .contact-grid{grid-template-columns:1fr;gap:13px}
+ .contact-card,.contact-card:nth-child(5){grid-column:auto;max-width:none;min-height:145px;padding:21px}
+ .contact-icon{width:38px;height:38px}
+ .contact-card strong{font-size:16px}
+}
