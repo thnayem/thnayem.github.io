@@ -23,3 +23,60 @@ a.contact-card:hover{transform:translateY(-3px);border-color:#8aaed9}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr 1fr;gap:28px}.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.hero-grid{grid-template-columns:1fr}.hero-profile-panel{max-width:470px;width:100%;margin:auto}.portrait-photo{height:320px}.contact-grid{grid-template-columns:1fr}.contact-card{min-height:120px}}
 @media print{.portrait-photo{height:230px}.contact-grid{grid-template-columns:repeat(2,1fr)}}
+
+
+/* Executive refinement: spacing, hierarchy, interactions and balanced contact layout */
+:root{--blue:#8bb8f6;--blue-2:#4777b8}
+::selection{background:#8bb8f6;color:#101c31}
+a:focus-visible,button:focus-visible{outline:3px solid #8bb8f6;outline-offset:4px}
+.site-header{box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.brand{font-size:14px}
+.site-nav{gap:26px}
+.site-nav a{font-weight:600}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-160px;top:-190px;border:1px solid rgba(139,184,246,.09);border-radius:50%;box-shadow:0 0 0 55px rgba(139,184,246,.025),0 0 0 110px rgba(139,184,246,.018)}
+.hero-copy{padding-block:12px}
+.hero-lead{max-width:550px}
+.hero-profile-panel{box-shadow:0 28px 90px rgba(0,0,0,.26)}
+.portrait-photo{object-position:center 32%}
+.section{position:relative}
+.section-light{background:linear-gradient(180deg,#f8fafc 0%,#f1f4f8 100%)}
+.section-heading{margin-bottom:48px}
+.section h2{letter-spacing:-.055em}
+.about-copy p{line-height:1.9}
+.principle-list div{padding:16px 0}
+.expertise-card,.project-card,.contact-card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.expertise-card:hover{transform:translateY(-4px);border-color:#587ba8;box-shadow:0 16px 34px rgba(0,0,0,.16)}
+.project-card:hover{transform:translateY(-5px);border-color:#c4d2e3;box-shadow:0 18px 38px rgba(23,35,56,.10)}
+.project-content{padding:25px 26px 27px}
+.project-content p{line-height:1.85}
+.project-meta{font-weight:700}
+.featured-links{background:rgba(255,255,255,.58)}
+.timeline-item{padding-bottom:37px}
+.timeline-item h3{letter-spacing:-.035em}
+.leadership-grid{gap:30px}
+.leadership-item{padding-top:20px}
+.contact-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.contact-card{min-height:152px;padding:24px}
+.contact-card:hover{box-shadow:0 15px 34px rgba(23,35,56,.09)}
+.contact-card strong{font-size:16px}
+.cv-banner{box-shadow:0 18px 48px rgba(23,35,56,.055)}
+.button{min-height:46px}
+.button-primary{box-shadow:0 8px 20px rgba(120,170,240,.16)}
+.site-footer{border-top:1px solid rgba(255,255,255,.08)}
+.footer-links a{padding:5px 0}
+@media(max-width:900px){.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+  .hero{padding-top:58px}
+  .hero h1{font-size:clamp(48px,14vw,68px)}
+  .hero-role{font-size:16px;line-height:1.55}
+  .hero-lead{font-size:14px}
+  .section{padding:68px 0}
+  .section-heading{margin-bottom:32px}
+  .contact-grid{grid-template-columns:1fr;gap:11px}
+  .contact-card{min-height:112px;padding:19px 20px}
+  .hero-bottom{padding-top:25px}
+  .cv-banner{box-shadow:none}
+}
+@media(hover:none){.project-card:hover,.expertise-card:hover,.contact-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.project-card,.expertise-card,.contact-card,.button{transition:none!important}}
