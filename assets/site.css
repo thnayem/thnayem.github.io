@@ -151,3 +151,13 @@ a.contact-card:hover{transform:translateY(-5px);border-color:#8aaed9;box-shadow:
 }
 
 /* CV view and download actions are available on desktop and mobile */
+
+
+/* Accessibility and mobile interaction refinements */
+.menu-toggle{cursor:pointer}
+.menu-toggle:focus-visible{outline:3px solid #8bb8f6;outline-offset:4px;border-radius:4px}
+.site-nav a:focus-visible{outline:3px solid #8bb8f6;outline-offset:3px;border-radius:3px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .project-card,.expertise-card,.contact-card,.button{transition:none!important}
+}
