@@ -2,6 +2,11 @@
 
 Personal portfolio and online CV website.
 
+**SAVE MY CONTACT**  
+### One scan. All my professional links.
+
+Scan the QR code on my portfolio to save my contact details and open my professional links. No need to type everything manually. 🙂
+
 **Live website:** https://thnayem.github.io/
 
 ## Contact QR Code
