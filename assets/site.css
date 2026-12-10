@@ -1677,3 +1677,6 @@ a.contact-card:hover {
     justify-self:center
   }
 }
+
+/* Accessibility contrast adjustment: light-surface eyebrow text meets WCAG AA. */
+.eyebrow-dark{color:#416da8}
