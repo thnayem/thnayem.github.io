@@ -1,42 +1,31 @@
-# Md. Tanvir Hossain — Personal Portfolio
+# Md. Tanvir Hossain — Professional Portfolio
 
-Personal portfolio and online CV website.
+**IT Infrastructure & Operations | Enterprise Networking | Systems Administration**
 
-**SAVE MY CONTACT**  
-### One scan. All my professional links.
+**Practical Engineering | Real-World Infrastructure | Technical Documentation**
 
-Scan the QR code on my portfolio to save my contact details and open my professional links. No need to type everything manually. 🙂
+Personal professional website and online CV. The site presents career experience, operational capabilities, selected technical portfolios and professional contact channels. Detailed technical documentation remains in the separate GitHub repositories.
 
 **Live website:** https://thnayem.github.io/
 
 ## Contact QR Code
 
-**SAVE MY CONTACT**
+The homepage includes a locally hosted QR code for saving professional contact details and opening public professional links.
 
-### One scan. All my professional links.
-
-Scan the QR code on the homepage to save my contact details and access my professional links. No need to type everything manually. 🙂
-
-The QR code contains a vCard with:
+The vCard contains:
 - Name: Md. Tanvir Hossain
 - Mobile: +8801677963499
 - Email: thnayem@gmail.com
-- Portfolio: https://thnayem.github.io
+- Portfolio: https://thnayem.github.io/
 - LinkedIn: https://www.linkedin.com/in/thnayem/
 - GitHub: https://github.com/thnayem
-- WhatsApp: https://wa.me/mthnayem
+- WhatsApp: https://wa.me/8801677963499
 
-### Website implementation
-
-- The QR code is displayed in the homepage contact area, before the CV section.
-- The QR code is generated from vCard contact data and includes the portfolio, LinkedIn, GitHub and WhatsApp URLs.
-- The profile photo is displayed as a small centered overlay on the QR code.
-- The section is styled in `assets/site.css` and adapts to desktop and mobile layouts.
-- The QR image is loaded from an external QR code image service; an internet connection is required to load it.
+The QR image is stored in `assets/tanvir_hossain_visiting_card_qr_with_photo.png`; it does not depend on a third-party QR image service at page-load time.
 
 ### Updating the QR code
 
-If contact details or profile links change, update the vCard data in the QR image URL in `index.html`. Keep the encoded vCard fields in sync with the contact details shown on the website. Test the QR code with a phone after making changes, before printing or sharing it.
+If contact details or professional links change, regenerate the QR code from the updated vCard, replace the local image, and test it with a phone before printing or sharing it. Keep the encoded details in sync with the contact information shown on the website.
 
 ## Deployment
 
