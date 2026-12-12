@@ -1758,3 +1758,25 @@ a.contact-card:hover {
     font-size:9px;
   }
 }
+
+
+/* Continuous learning and practical problem-solving note in the snapshot */
+.snapshot-learning {
+  display:block;
+  margin-top:4px;
+  color:#8fb8eb;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.025em;
+  line-height:1.5;
+}
+.snapshot-learning i {
+  padding:0 3px;
+  color:#718fb5;
+  font-style:normal;
+}
+@media(max-width:680px) {
+  .snapshot-learning {
+    font-size:8px;
+  }
+}
