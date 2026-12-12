@@ -1802,3 +1802,79 @@ a.contact-card:hover {
     font-size:9px;
   }
 }
+
+
+/* Compact snapshot: experience and working approach in one balanced row */
+.snapshot-years {
+  min-width:0;
+}
+.snapshot-years .snapshot-number {
+  margin:0;
+}
+.snapshot-years .snapshot-label {
+  max-width:150px;
+  margin:3px 0 0;
+  font-size:11px;
+  line-height:1.5;
+  color:#aebdd0;
+}
+.snapshot-proof {
+  gap:6px;
+  padding-left:18px;
+}
+.snapshot-proof .approach-label {
+  margin-bottom:2px;
+  color:#8bb8f6;
+  font-size:9px;
+  letter-spacing:.16em;
+}
+.snapshot-proof span {
+  font-size:11px;
+  line-height:1.45;
+}
+.snapshot-values {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin:17px 26px 0;
+  padding-top:13px;
+  border-top:1px solid rgba(255,255,255,.11);
+  color:#b9c9dd;
+  font-size:10px;
+  line-height:1.6;
+}
+.snapshot-values i {
+  color:#718fb5;
+  font-style:normal;
+}
+.hero-profile-panel>.snapshot-learning {
+  margin-top:8px;
+  margin-bottom:0;
+  padding-bottom:20px;
+  font-size:9px;
+}
+@media(max-width:680px) {
+  .snapshot-highlight {
+    gap:13px;
+  }
+  .snapshot-years .snapshot-label {
+    max-width:125px;
+    font-size:10px;
+  }
+  .snapshot-proof {
+    padding-left:12px;
+  }
+  .snapshot-proof .approach-label {
+    font-size:8px;
+  }
+  .snapshot-proof span {
+    font-size:10px;
+  }
+  .snapshot-values {
+    margin-left:21px;
+    margin-right:21px;
+    gap:5px;
+    font-size:9px;
+  }
+}
