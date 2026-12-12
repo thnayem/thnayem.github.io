@@ -1680,3 +1680,35 @@ a.contact-card:hover {
 
 /* Accessibility contrast adjustment: light-surface eyebrow text meets WCAG AA. */
 .eyebrow-dark{color:#416da8}
+
+
+/* Professional approach tagline in the hero section */
+.work-philosophy {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0 0 20px;
+  color:#c5d6eb;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.015em;
+  line-height:1.8
+}
+.work-philosophy span {
+  margin-right:4px;
+  color:#8bb8f6;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.16em
+}
+.work-philosophy i {
+  color:#6f91bb;
+  font-style:normal
+}
+@media(max-width:680px) {
+  .work-philosophy {
+    font-size:11px;
+    gap:6px
+  }
+}
