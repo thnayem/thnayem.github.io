@@ -1878,3 +1878,63 @@ a.contact-card:hover {
     font-size:9px;
   }
 }
+
+
+/* Refined identity statements across the About and Career sections */
+.about-signature {
+  max-width:440px;
+  margin:22px 0 0;
+  padding-top:15px;
+  border-top:1px solid #d7e0eb;
+  color:#426b9e;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.025em;
+  line-height:1.85;
+}
+.about-signature i {
+  padding:0 5px;
+  color:#9aaec7;
+  font-style:normal;
+}
+.snapshot-proof {
+  gap:9px;
+}
+.snapshot-proof span {
+  color:#d0dced;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.01em;
+}
+.career-mantra {
+  max-width:390px;
+  margin:23px 0 0;
+  padding:14px 0 0;
+  border-top:1px solid rgba(139,184,246,.24);
+  color:#a9c5e9;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.025em;
+  line-height:1.9;
+}
+.career-mantra i {
+  padding:0 4px;
+  color:#6f91bb;
+  font-style:normal;
+}
+@media(max-width:680px) {
+  .about-signature {
+    margin-top:17px;
+    font-size:11px;
+  }
+  .career-mantra {
+    margin-top:18px;
+    font-size:10px;
+  }
+  .snapshot-proof {
+    gap:8px;
+  }
+  .snapshot-proof span {
+    font-size:10px;
+  }
+}
