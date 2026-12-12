@@ -1712,3 +1712,49 @@ a.contact-card:hover {
     gap:6px
   }
 }
+
+
+/* Professional snapshot: experience paired with accountable engineering practice */
+.snapshot-highlight {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:center;
+  gap:22px;
+  margin:12px 26px 0;
+}
+.hero-profile-panel>.snapshot-highlight .snapshot-number {
+  margin:0;
+}
+.snapshot-proof {
+  display:grid;
+  gap:7px;
+  padding:5px 0 5px 17px;
+  border-left:1px solid rgba(139,184,246,.55);
+}
+.snapshot-proof strong {
+  color:#fff;
+  font-size:12px;
+  line-height:1.4;
+  font-weight:800;
+}
+.snapshot-proof span {
+  color:#b9c9dd;
+  font-size:10px;
+  line-height:1.45;
+}
+@media(max-width:680px) {
+  .snapshot-highlight {
+    gap:15px;
+    margin-left:21px;
+    margin-right:21px;
+  }
+  .snapshot-proof {
+    padding-left:12px;
+  }
+  .snapshot-proof strong {
+    font-size:11px;
+  }
+  .snapshot-proof span {
+    font-size:9px;
+  }
+}
