@@ -1938,3 +1938,101 @@ a.contact-card:hover {
     font-size:10px;
   }
 }
+
+
+/* Featured reading: stronger visual hierarchy and link visibility */
+.featured-links {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  gap:12px;
+  margin-top:32px;
+  padding:27px 28px 25px;
+  border:1px solid #c8d8eb;
+  border-radius:10px;
+  background:linear-gradient(135deg,#f3f7fc 0%,#eaf2fb 100%);
+  box-shadow:0 12px 30px rgba(28,55,91,.07);
+}
+.featured-links>div {
+  grid-column:1 / -1;
+  display:grid;
+  gap:7px;
+  margin-bottom:5px;
+}
+.featured-links .eyebrow {
+  display:inline-flex;
+  width:max-content;
+  align-items:center;
+  padding:5px 9px;
+  border-radius:4px;
+  background:#dce9f8;
+  color:#315f96;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.16em;
+}
+.featured-links strong {
+  color:#14243a;
+  font-family:var(--sans, 'Inter', sans-serif);
+  font-size:clamp(19px,2vw,23px);
+  font-weight:800;
+  line-height:1.35;
+  letter-spacing:-.035em;
+}
+.featured-links>a {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:58px;
+  padding:14px 16px;
+  border:1px solid #d4e0ee;
+  border-radius:7px;
+  background:rgba(255,255,255,.78);
+  color:#285b96;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.5;
+  text-decoration:none;
+  box-shadow:0 3px 10px rgba(23,35,56,.025);
+  transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.featured-links>a:hover {
+  transform:translateY(-3px);
+  border-color:#8eafd5;
+  background:#fff;
+  box-shadow:0 9px 20px rgba(23,55,91,.09);
+}
+.featured-links>a:focus-visible {
+  outline:3px solid #4777b8;
+  outline-offset:3px;
+}
+@media(max-width:900px) {
+  .featured-links {
+    grid-template-columns:1fr;
+    gap:10px;
+    padding:24px;
+  }
+  .featured-links>div {
+    margin-bottom:7px;
+  }
+  .featured-links>a {
+    min-height:54px;
+    font-size:14px;
+  }
+}
+@media(max-width:680px) {
+  .featured-links {
+    margin-top:24px;
+    padding:20px 17px;
+    border-radius:9px;
+  }
+  .featured-links strong {
+    font-size:19px;
+  }
+  .featured-links>a {
+    min-height:52px;
+    padding:13px 14px;
+    font-size:13px;
+  }
+}
