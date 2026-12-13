@@ -2257,3 +2257,42 @@ a:focus-visible,button:focus-visible {
     line-height:1.7;
   }
 }
+
+
+/* Professional snapshot: clearer hierarchy and breathing room */
+.snapshot-years .snapshot-label {
+  max-width:170px;
+  margin-top:5px;
+  font-size:14px;
+  font-style:italic;
+  line-height:1.55;
+}
+.snapshot-highlight {
+  column-gap:24px;
+}
+.snapshot-proof {
+  margin-left:5px;
+  padding-left:25px;
+  gap:10px;
+}
+.snapshot-proof span {
+  font-size:12px;
+  line-height:1.5;
+}
+@media(max-width:680px) {
+  .snapshot-highlight {
+    column-gap:16px;
+  }
+  .snapshot-years .snapshot-label {
+    max-width:135px;
+    font-size:12px;
+  }
+  .snapshot-proof {
+    margin-left:2px;
+    padding-left:18px;
+    gap:9px;
+  }
+  .snapshot-proof span {
+    font-size:10px;
+  }
+}
