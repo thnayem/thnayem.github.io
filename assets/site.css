@@ -2296,3 +2296,64 @@ a:focus-visible,button:focus-visible {
     font-size:10px;
   }
 }
+
+
+/* Subtle server-style activity LED in the bottom-right corner */
+.server-status-led {
+  position:fixed;
+  right:22px;
+  bottom:20px;
+  z-index:1000;
+  display:grid;
+  place-items:center;
+  width:20px;
+  height:20px;
+  border:1px solid rgba(134,157,185,.28);
+  border-radius:50%;
+  background:rgba(16,28,49,.94);
+  box-shadow:0 3px 12px rgba(0,0,0,.22);
+  pointer-events:none;
+}
+.server-status-led span {
+  position:relative;
+  display:block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#35e477;
+  box-shadow:0 0 5px rgba(53,228,119,.9),0 0 11px rgba(53,228,119,.48);
+  animation:server-led-blink 1.8s ease-in-out infinite;
+}
+.server-status-led span::after {
+  content:"";
+  position:absolute;
+  inset:-4px;
+  border:1px solid rgba(53,228,119,.48);
+  border-radius:50%;
+  animation:server-led-pulse 1.8s ease-out infinite;
+}
+@keyframes server-led-blink {
+  0%,100% { opacity:1; }
+  48% { opacity:.42; }
+}
+@keyframes server-led-pulse {
+  0% { transform:scale(.7); opacity:.75; }
+  100% { transform:scale(1.8); opacity:0; }
+}
+@media(max-width:680px) {
+  .server-status-led {
+    right:15px;
+    bottom:15px;
+    width:18px;
+    height:18px;
+  }
+  .server-status-led span {
+    width:7px;
+    height:7px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .server-status-led span,.server-status-led span::after {
+    animation:none;
+  }
+}
