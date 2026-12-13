@@ -2213,3 +2213,47 @@ a:focus-visible,button:focus-visible {
 .additional-project a:hover {
   color:#1d4f8b;
 }
+
+
+/* Career experience: concise, scannable CV-style bullet points */
+.timeline-item .career-points {
+  max-width:620px;
+  margin:12px 0 0;
+  padding:0;
+  list-style:none;
+}
+.timeline-item .career-points li {
+  position:relative;
+  margin:0 0 9px;
+  padding-left:17px;
+  color:#a3b1c3;
+  font-size:13px;
+  line-height:1.7;
+}
+.timeline-item .career-points li::before {
+  content:"";
+  position:absolute;
+  left:0;
+  top:.72em;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#80b2f4;
+}
+.timeline-item .career-points strong {
+  color:#e7edf6;
+  font-weight:700;
+}
+.timeline-item .career-points span {
+  color:#aebaca;
+}
+@media(max-width:680px) {
+  .timeline-item .career-points {
+    margin-top:10px;
+  }
+  .timeline-item .career-points li {
+    margin-bottom:8px;
+    font-size:12px;
+    line-height:1.7;
+  }
+}
