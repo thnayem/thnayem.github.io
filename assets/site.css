@@ -2036,3 +2036,138 @@ a.contact-card:hover {
     font-size:13px;
   }
 }
+
+
+/* Final minimal portfolio refinement: readable type, calm spacing, fewer visual accents */
+:root {
+  --navy:#101c31;
+  --navy-2:#172943;
+  --ink:#172338;
+  --muted:#64748b;
+  --blue:#4777b8;
+  --line:#dce3ec;
+  --paper:#f7f9fc;
+}
+body {
+  font-size:16px;
+  line-height:1.75;
+}
+.section {
+  padding:88px 0;
+}
+.hero {
+  padding:82px 0 48px;
+}
+.hero-grid {
+  gap:58px;
+  min-height:440px;
+}
+.hero-bottom {
+  display:none;
+}
+.eyebrow {
+  font-size:11px;
+  letter-spacing:.14em;
+}
+.panel-top {
+  font-size:11px;
+}
+.snapshot-row {
+  font-size:13px;
+}
+.snapshot-tags span,.chips span {
+  font-size:11px;
+}
+.panel-note {
+  font-size:12px;
+  line-height:1.7;
+}
+.about-copy {
+  font-size:16px;
+}
+.principle-list div {
+  font-size:14px;
+}
+.expertise-card p,.project-content p,.timeline-item p:last-child,.leadership-item p,.credential-block p {
+  font-size:14px;
+  line-height:1.85;
+}
+.expertise-card .chips span {
+  font-size:11px;
+}
+.vendor-strip>span,.project-meta,.timeline-date,.credential-type,.contact-label {
+  font-size:11px;
+}
+.project-content p {
+  min-height:0;
+}
+.text-link {
+  font-size:14px;
+}
+.timeline-org {
+  font-size:13px;
+}
+.scope-note {
+  font-size:12px;
+  line-height:1.75;
+}
+.contact-card small {
+  font-size:13px;
+}
+.footer-wrap>p,.footer-links {
+  font-size:13px;
+}
+.footer-bottom {
+  font-size:11px;
+}
+.featured-links .eyebrow {
+  font-size:10px;
+}
+.featured-links>a {
+  font-size:14px;
+}
+a:focus-visible,button:focus-visible {
+  outline:3px solid #4777b8;
+  outline-offset:4px;
+}
+@media(max-width:900px) {
+  .section {
+    padding:76px 0;
+  }
+  .hero {
+    padding-top:68px;
+  }
+  .hero-grid {
+    min-height:0;
+    gap:36px;
+  }
+}
+@media(max-width:680px) {
+  .section {
+    padding:66px 0;
+  }
+  .hero {
+    padding:56px 0 38px;
+  }
+  .hero-grid {
+    gap:32px;
+  }
+  .hero-role {
+    font-size:16px;
+  }
+  .hero-lead {
+    font-size:15px;
+  }
+  .snapshot-row {
+    font-size:12px;
+  }
+  .panel-note {
+    font-size:11px;
+  }
+  .featured-links {
+    padding:20px 17px;
+  }
+  .featured-links>a {
+    font-size:13px;
+  }
+}
