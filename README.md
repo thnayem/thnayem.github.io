@@ -38,3 +38,13 @@ This is a GitHub Pages user site. The site is published from the `main` branch, 
 - `assets/site.js` — navigation and current-year behavior
 
 The site presents professional experience in generalized terms and avoids disclosing private employer infrastructure details.
+
+
+## Licensing
+
+This website repository uses separate licenses by content type:
+
+- **MIT License** ([LICENSE](./LICENSE)): applies to original HTML, CSS, JavaScript, and other website source code authored by Md. Tanvir Hossain.
+- **CC BY 4.0** ([LICENSE-CC-BY-4.0](./LICENSE-CC-BY-4.0)): applies to original website text, written explanations, documentation, and diagrams authored by Md. Tanvir Hossain. Reuse requires appropriate attribution and an indication of changes.
+
+Copyright © 2026 Md. Tanvir Hossain. Photographs, QR/vCard assets, third-party libraries, fonts, icons, trademarks, and externally owned content are excluded unless separately identified as original and licensed by me. The licenses apply only to original material that I am authorized to license.
