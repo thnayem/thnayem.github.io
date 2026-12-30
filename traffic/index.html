@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>GitHub Portfolio Traffic Dashboard | thnayem</title>
+<meta name="description" content="Private, browser-only dashboard for viewing traffic across your GitHub repositories.">
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--panel2:#1c2128;--border:#30363d;--text:#e6edf3;--muted:#9198a1;--green:#3fb950;--blue:#58a6ff;--purple:#bc8cff;--orange:#d29922;--red:#f85149}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1240px;margin:auto;padding:28px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:12px;background:#21262d;display:grid;place-items:center;font-size:22px}.eyebrow{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}.title{font-size:25px;font-weight:700;letter-spacing:-.03em;margin:2px 0}.sub{color:var(--muted)}.panel,.stat{background:var(--panel);border:1px solid var(--border);border-radius:12px}.panel{padding:18px;margin:16px 0}.auth{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.field input,.search{width:100%;background:#0d1117;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:11px 12px;outline:none}.field input:focus,.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1f6feb33}button,.btn{border:1px solid var(--border);background:#21262d;color:var(--text);padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}button.primary{background:#238636;border-color:#238636;color:white}button:hover{filter:brightness(1.12)}button:disabled{opacity:.55;cursor:wait}.hint{font-size:12px;color:var(--muted);margin:10px 0 0}.hint strong{color:var(--text)}.status{margin-top:12px;color:var(--muted);min-height:20px}.status.error{color:var(--red)}.status.good{color:var(--green)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat{padding:16px}.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:28px;font-weight:700;letter-spacing:-.04em;margin-top:4px}.stat .note{font-size:11px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.section-head h2{font-size:16px;margin:0}.tools{display:flex;gap:8px;flex-wrap:wrap}.chart-wrap{height:260px;position:relative}.chart-wrap canvas{width:100%;height:100%;display:block}.legend{display:flex;gap:18px;color:var(--muted);font-size:12px;margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--border)}th{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}td.num{text-align:right;font-variant-numeric:tabular-nums}.repo-name{font-weight:650}.repo-meta{font-size:11px;color:var(--muted)}.pill{display:inline-block;border:1px solid var(--border);border-radius:20px;padding:2px 8px;color:var(--muted);font-size:11px}.pill.ok{color:var(--green);border-color:#238636}.pill.warn{color:var(--orange);border-color:#9e6a03}.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px}.list{margin:0;padding:0;list-style:none}.list li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--border)}.list li:last-child{border:0}.list .small{color:var(--muted);font-size:11px}.list .count{font-variant-numeric:tabular-nums;font-weight:650}.empty{color:var(--muted);padding:24px;text-align:center}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.search{max-width:260px;padding:9px 11px}.foot{color:var(--muted);font-size:11px;text-align:center;margin-top:26px}.hidden{display:none!important}.warning{border-left:3px solid var(--orange);padding:8px 12px;background:#d2992210;color:var(--muted);font-size:12px;margin-top:12px}.privacy{color:var(--green)}@media(max-width:760px){.wrap{padding:18px 13px 40px}.top{align-items:flex-start}.stats{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.auth{grid-template-columns:1fr}.auth button{width:100%}.title{font-size:21px}.stat .value{font-size:24px}}@media(max-width:420px){.stats{gap:8px}.stat{padding:12px}.stat .value{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="mark">⌁</div><div><div class="eyebrow">thnayem · GitHub analytics</div><div class="title">Portfolio Traffic Dashboard</div><div class="sub">All owned repositories in one view</div></div></div>
+ <a class="btn" href="https://github.com/thnayem" target="_blank" rel="noopener">GitHub profile ↗</a>
+</header>
+<section class="panel" id="authPanel">
+ <div class="section-head"><h2>Connect your GitHub account</h2><span class="pill privacy">Browser-only · No server</span></div>
+ <div class="auth">
+  <div class="field"><label for="token">Fine-grained personal access token</label><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></div>
+  <button class="primary" id="connect">Connect & load traffic</button>
+ </div>
+ <p class="hint">Create a fine-grained token for resource owner <strong>thnayem</strong>, repository access <strong>All repositories</strong>, with <strong>Metadata: Read-only</strong> and <strong>Administration: Read-only</strong>. No write permission is needed.</p>
+ <p class="hint">Your token is used directly by this page to call api.github.com. It is not uploaded to a server, saved in browser storage, or included in exports. Disconnect to clear it from this page.</p>
+ <div class="status" id="status" role="status" aria-live="polite">Connect to load the last 14 days of GitHub traffic.</div>
+ <div class="warning">GitHub only provides traffic analytics for the last 14 days. The API requires write access to each repository; repositories without sufficient access may show as unavailable.</div>
+</section>
+<section id="dashboard" class="hidden">
+ <div class="section-head"><div><div class="eyebrow">Traffic overview</div><div class="sub" id="updated">—</div></div><div class="tools"><button id="refresh">↻ Refresh</button><button id="export">↓ Export CSV</button><button id="disconnect">Disconnect</button></div></div>
+ <div class="stats">
+  <div class="stat"><div class="label">Total views</div><div class="value" id="totalViews">—</div><div class="note">Across repositories · 14 days</div></div>
+  <div class="stat"><div class="label">Unique views</div><div class="value" id="uniqueViews">—</div><div class="note">Sum of repository uniques*</div></div>
+  <div class="stat"><div class="label">Total clones</div><div class="value" id="totalClones">—</div><div class="note">Across repositories · 14 days</div></div>
+  <div class="stat"><div class="label">Repositories</div><div class="value" id="repoCount">—</div><div class="note" id="repoSub">Owned repositories</div></div>
+ </div>
+ <section class="panel">
+  <div class="section-head"><h2>Daily traffic · All repositories</h2><span class="pill">UTC · Last 14 days</span></div>
+  <div class="chart-wrap"><canvas id="trafficChart" aria-label="Daily views and clones chart"></canvas></div>
+  <div class="legend"><span><i class="dot" style="background:#58a6ff"></i>Views</span><span><i class="dot" style="background:#3fb950"></i>Clones</span></div>
+ </section>
+ <section class="panel">
+  <div class="section-head"><h2>Repository comparison</h2><div class="toolbar"><input id="filter" class="search" placeholder="Filter repositories…" aria-label="Filter repositories"><span class="pill" id="repoTotal">—</span></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Repository</th><th class="num">Views</th><th class="num">Unique</th><th class="num">Clones</th><th class="num">Unique cloners</th><th>Status</th></tr></thead><tbody id="repoRows"><tr><td colspan="6" class="empty">No data loaded.</td></tr></tbody></table></div>
+  <p class="hint">*Unique views and unique cloners are summed per repository; the same person visiting multiple repositories may be counted more than once.</p>
+ </section>
+ <div class="lower">
+  <section class="panel"><div class="section-head"><h2>Top referrers</h2><span class="pill">GitHub popular referrers</span></div><ul class="list" id="referrers"><li class="empty">No data.</li></ul></section>
+  <section class="panel"><div class="section-head"><h2>Popular content</h2><span class="pill">Top repository paths</span></div><ul class="list" id="paths"><li class="empty">No data.</li></ul></section>
+ </div>
+</section>
+<div class="foot">Data comes directly from the GitHub REST API. GitHub traffic is an estimate, not a complete analytics system.</div>
+</div>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+let token=null, reposData=[], busy=false;
+const fmt=n=>Number(n||0).toLocaleString();
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(url){
+ const r=await fetch(url,{headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"}});
+ if(!r.ok){let msg="GitHub API error "+r.status;try{const j=await r.json();if(j.message)msg=j.message+" ("+r.status+")";}catch(_){}const e=new Error(msg);e.status=r.status;throw e;}
+ return r.json();
+}
+async function listRepos(){
+ let all=[],page=1;
+ while(true){
+  const batch=await api("https://api.github.com/user/repos?visibility=all&affiliation=owner&per_page=100&page="+page+"&sort=pushed");
+  all=all.concat(batch);
+  if(batch.length<100)break;
+  page++;
+  if(page>20)break;
+ }
+ return all.filter(r=>r.owner&&r.owner.login.toLowerCase()==="thnayem");
+}
+async function pool(items,limit,fn){
+ let next=0,results=new Array(items.length);
+ const workers=Array.from({length:Math.min(limit,items.length)},async()=>{
+  while(true){const i=next++;if(i>=items.length)return;try{results[i]=await fn(items[i]);}catch(e){results[i]={repo:items[i],error:e.message,status:e.status||0};}}
+ });
+ await Promise.all(workers);return results;
+}
+function zeroSeries(){return Array.from({length:14},(_,i)=>{const d=new Date();d.setUTCHours(0,0,0,0);d.setUTCDate(d.getUTCDate()-(13-i));return {date:d.toISOString().slice(0,10),views:0,clones:0};});}
+async function trafficFor(repo){
+ const base="https://api.github.com/repos/"+encodeURIComponent(repo.full_name);
+ const out={repo:repo,views:0,uniqueViews:0,clones:0,uniqueCloners:0,viewDays:[],cloneDays:[],referrers:[],paths:[],status:"OK"};
+ const results=await Promise.allSettled([
+  api(base+"/traffic/views?per=day"),
+  api(base+"/traffic/clones?per=day"),
+  api(base+"/traffic/popular/referrers"),
+  api(base+"/traffic/popular/paths")
+ ]);
+ const v=results[0],c=results[1],r=results[2],p=results[3];
+ if(v.status==="fulfilled"){out.views=v.value.count||0;out.uniqueViews=v.value.uniques||0;out.viewDays=v.value.views||[];}else if(v.reason.status!==404){out.status="Partial";out.error=v.reason.message;}
+ if(c.status==="fulfilled"){out.clones=c.value.count||0;out.uniqueCloners=c.value.uniques||0;out.cloneDays=c.value.clones||[];}else if(c.reason.status!==404){out.status="Partial";out.error=out.error||c.reason.message;}
+ if(r.status==="fulfilled")out.referrers=r.value||[];
+ if(p.status==="fulfilled")out.paths=p.value||[];
+ if(out.status==="OK"&&out.views===0&&out.clones===0)out.status="No recorded traffic";
+ if([v,c].some(x=>x.status==="rejected"&&x.reason.status===403))out.status="Access denied";
+ return out;
+}
+function renderChart(data){
+ const canvas=$("trafficChart"),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ canvas.width=Math.max(300,rect.width*dpr);canvas.height=Math.max(180,rect.height*dpr);
+ const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);
+ const w=rect.width,h=rect.height,pad={l:42,r:12,t:12,b:30},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;
+ ctx.clearRect(0,0,w,h);
+ const max=Math.max(1,...data.map(x=>x.views),...data.map(x=>x.clones));
+ ctx.font="11px system-ui";ctx.fillStyle="#9198a1";ctx.strokeStyle="#30363d";ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){const y=pad.t+ch*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(fmt(Math.round(max*(4-i)/4)),2,y+4);}
+ const x=i=>pad.l+(data.length<=1?0:i*cw/(data.length-1)),y=v=>pad.t+ch-(v/max)*ch;
+ function line(key,color){ctx.beginPath();data.forEach((d,i)=>{if(i===0)ctx.moveTo(x(i),y(d[key]));else ctx.lineTo(x(i),y(d[key]));});ctx.strokeStyle=color;ctx.lineWidth=2.2;ctx.stroke();}
+ line("views","#58a6ff");line("clones","#3fb950");
+ data.forEach((d,i)=>{if(i%2===0||i===data.length-1){ctx.fillStyle="#9198a1";ctx.fillText(d.date.slice(5),x(i)-15,h-7);}});
+}
+function renderLists(){
+ const refs={},paths={};
+ reposData.forEach(d=>{
+  d.referrers.forEach(x=>{const k=x.referrer||"Unknown";refs[k]=(refs[k]||0)+(x.count||0);});
+  d.paths.forEach(x=>{const k=d.repo.name+":"+x.path;paths[k]={count:x.count||0,repo:d.repo.name,path:x.path};});
+ });
+ const refArr=Object.entries(refs).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ $("referrers").innerHTML=refArr.length?refArr.map(x=>'<li><span>'+esc(x[0])+'</span><span class="count">'+fmt(x[1])+'</span></li>').join(""):'<li class="empty">No referrer data reported.</li>';
+ const pathArr=Object.values(paths).sort((a,b)=>b.count-a.count).slice(0,8);
+ $("paths").innerHTML=pathArr.length?pathArr.map(x=>'<li><span><span>'+esc(x.path)+'</span><div class="small">'+esc(x.repo)+'</div></span><span class="count">'+fmt(x.count)+'</span></li>').join(""):'<li class="empty">No popular paths reported.</li>';
+}
+function render(){
+ const views=reposData.reduce((s,d)=>s+d.views,0),uv=reposData.reduce((s,d)=>s+d.uniqueViews,0),clones=reposData.reduce((s,d)=>s+d.clones,0);
+ $("totalViews").textContent=fmt(views);$("uniqueViews").textContent=fmt(uv);$("totalClones").textContent=fmt(clones);$("repoCount").textContent=fmt(reposData.length);
+ $("repoSub").textContent=reposData.filter(x=>x.status==="OK").length+" with traffic access";$("repoTotal").textContent=reposData.length+" repos";
+ $("updated").textContent="Updated "+new Date().toLocaleString()+" · GitHub retains 14 days";
+ const daily=zeroSeries(),byDate={};daily.forEach(d=>byDate[d.date]=d);
+ reposData.forEach(d=>{
+  d.viewDays.forEach(x=>{const k=(x.timestamp||"").slice(0,10);if(byDate[k])byDate[k].views+=x.count||0;});
+  d.cloneDays.forEach(x=>{const k=(x.timestamp||"").slice(0,10);if(byDate[k])byDate[k].clones+=x.count||0;});
+ });
+ renderChart(daily);renderLists();renderRows();
+}
+function renderRows(){
+ const q=$("filter").value.toLowerCase();
+ const data=reposData.filter(d=>d.repo.name.toLowerCase().includes(q)).sort((a,b)=>b.views-a.views);
+ $("repoRows").innerHTML=data.length?data.map(d=>{
+  const pill=d.status==="OK"?"ok":d.status==="No recorded traffic"?"":"warn";
+  return '<tr><td><a class="repo-name" href="'+esc(d.repo.html_url)+'/graphs/traffic" target="_blank" rel="noopener">'+esc(d.repo.name)+'</a><div class="repo-meta">'+(d.repo.private?"Private":"Public")+(d.repo.archived?" · Archived":"")+' · '+esc(d.repo.default_branch||"")+'</div></td><td class="num">'+fmt(d.views)+'</td><td class="num">'+fmt(d.uniqueViews)+'</td><td class="num">'+fmt(d.clones)+'</td><td class="num">'+fmt(d.uniqueCloners)+'</td><td><span class="pill '+pill+'">'+esc(d.status)+'</span></td></tr>';
+ }).join(""):'<tr><td colspan="6" class="empty">No matching repositories.</td></tr>';
+}
+async function load(){
+ if(busy)return;busy=true;$("connect").disabled=true;$("refresh").disabled=true;
+ $("status").className="status";$("status").textContent="Checking GitHub token and discovering repositories…";
+ try{
+  const me=await api("https://api.github.com/user");
+  if(me.login.toLowerCase()!=="thnayem")throw new Error("Connected account is "+me.login+". This dashboard is configured for thnayem.");
+  const repos=await listRepos();
+  if(!repos.length)throw new Error("No owned repositories were returned. Check the token's repository access.");
+  $("status").textContent="Found "+repos.length+" repositories. Fetching traffic…";
+  let done=0;
+  reposData=await pool(repos,4,async repo=>{const d=await trafficFor(repo);done++;$("status").textContent="Loading traffic: "+done+" / "+repos.length+" repositories…";return d;});
+  $("authPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");render();
+  const denied=reposData.filter(d=>d.status==="Access denied"||d.status==="Partial").length;
+  $("status").className="status good";$("status").textContent="Loaded "+reposData.length+" repositories."+(denied?" "+denied+" need permission review.":"");
+ }catch(e){$("status").className="status error";$("status").textContent=e.message;}
+ finally{busy=false;$("connect").disabled=false;$("refresh").disabled=false;}
+}
+$("connect").addEventListener("click",()=>{const t=$("token").value.trim();if(!t){$("status").className="status error";$("status").textContent="Paste a fine-grained token first.";return;}token=t;$("token").value="";load();});
+$("refresh").addEventListener("click",load);
+$("disconnect").addEventListener("click",()=>{token=null;reposData=[];$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden");$("status").className="status";$("status").textContent="Disconnected. Token cleared from page memory.";});
+$("filter").addEventListener("input",renderRows);
+$("export").addEventListener("click",()=>{
+ const header=["repository","visibility","views_14d","unique_views_14d","clones_14d","unique_cloners_14d","status"];
+ const rows=reposData.map(d=>[d.repo.full_name,d.repo.private?"private":"public",d.views,d.uniqueViews,d.clones,d.uniqueCloners,d.status]);
+ const csv=[header,...rows].map(row=>row.map(v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="github-repository-traffic.csv";a.click();URL.revokeObjectURL(url);
+});
+window.addEventListener("resize",()=>{if(! $("dashboard").classList.contains("hidden")&&reposData.length)renderChart((function(){const d=zeroSeries(),m={};d.forEach(x=>m[x.date]=x);reposData.forEach(r=>{r.viewDays.forEach(x=>{const k=(x.timestamp||"").slice(0,10);if(m[k])m[k].views+=x.count||0;});r.cloneDays.forEach(x=>{const k=(x.timestamp||"").slice(0,10);if(m[k])m[k].clones+=x.count||0;});});return d;})());});
+})();
+</script>
+</body>
+</html>
