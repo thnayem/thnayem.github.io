@@ -26,7 +26,7 @@
  <p class="hint">Create a fine-grained token for resource owner <strong>thnayem</strong>, repository access <strong>All repositories</strong>, with <strong>Metadata: Read-only</strong> and <strong>Administration: Read-only</strong>. No write permission is needed.</p>
  <p class="hint">Your token is used directly by this page to call api.github.com. It is not uploaded to a server, saved in browser storage, or included in exports. Disconnect to clear it from this page.</p>
  <div class="status" id="status" role="status" aria-live="polite">Connect to load the last 14 days of GitHub traffic.</div>
- <div class="warning">GitHub only provides traffic analytics for the last 14 days. The API requires write access to each repository; repositories without sufficient access may show as unavailable.</div>
+ <div class="warning">GitHub only provides traffic analytics for the last 14 days. For a fine-grained token, grant Administration: Read-only and select All repositories. Write access is not required. API errors are shown beside each repository.</div>
 </section>
 <section id="dashboard" class="hidden">
  <div class="section-head"><div><div class="eyebrow">Traffic overview</div><div class="sub" id="updated">—</div></div><div class="tools"><span class="pill">Last 14 days</span><button id="refresh">↻ Refresh</button><button id="export">↓ Export CSV</button><button id="disconnect">Disconnect</button></div></div>
@@ -87,7 +87,7 @@ async function pool(items,limit,fn){
 function zeroSeries(n=14){return Array.from({length:n},(_,i)=>{const d=new Date();d.setUTCHours(0,0,0,0);d.setUTCDate(d.getUTCDate()-(n-1-i));return {date:d.toISOString().slice(0,10),views:0,clones:0,uniqueViews:0,uniqueCloners:0};});}
 async function trafficFor(repo){
  const base="https://api.github.com/repos/"+encodeURIComponent(repo.full_name);
- const out={repo:repo,views:0,uniqueViews:0,clones:0,uniqueCloners:0,viewDays:[],cloneDays:[],referrers:[],paths:[],status:"OK"};
+ const out={repo:repo,views:0,uniqueViews:0,clones:0,uniqueCloners:0,viewDays:[],cloneDays:[],referrers:[],paths:[],status:"OK",trafficAvailable:true,details:[]};
  const results=await Promise.allSettled([
   api(base+"/traffic/views?per=day"),
   api(base+"/traffic/clones?per=day"),
@@ -95,12 +95,12 @@ async function trafficFor(repo){
   api(base+"/traffic/popular/paths")
  ]);
  const v=results[0],c=results[1],r=results[2],p=results[3];
- if(v.status==="fulfilled"){out.views=v.value.count||0;out.uniqueViews=v.value.uniques||0;out.viewDays=v.value.views||[];}else if(v.reason.status!==404){out.status="Partial";out.error=v.reason.message;}
- if(c.status==="fulfilled"){out.clones=c.value.count||0;out.uniqueCloners=c.value.uniques||0;out.cloneDays=c.value.clones||[];}else if(c.reason.status!==404){out.status="Partial";out.error=out.error||c.reason.message;}
+ if(v.status==="fulfilled"){out.views=v.value.count||0;out.uniqueViews=v.value.uniques||0;out.viewDays=v.value.views||[];}else{out.trafficAvailable=false;out.details.push("Views: "+v.reason.message);}
+ if(c.status==="fulfilled"){out.clones=c.value.count||0;out.uniqueCloners=c.value.uniques||0;out.cloneDays=c.value.clones||[];}else{out.trafficAvailable=false;out.details.push("Clones: "+c.reason.message);}
  if(r.status==="fulfilled")out.referrers=r.value||[];
  if(p.status==="fulfilled")out.paths=p.value||[];
- if(out.status==="OK"&&out.views===0&&out.clones===0)out.status="No recorded traffic";
- if([v,c].some(x=>x.status==="rejected"&&x.reason.status===403))out.status="Access denied";
+ if(!out.trafficAvailable){const codes=[v,c].filter(x=>x.status==="rejected").map(x=>x.reason.status).filter(Boolean);out.status=codes.some(x=>x===403||x===404)?"Access unavailable":"Partial";}
+ else if(out.views===0&&out.clones===0)out.status="No recorded traffic";
  return out;
 }
 function renderChart(data){
@@ -139,7 +139,7 @@ function render(){
  $("totalViews").textContent=fmt(views);$("uniqueViews").textContent=fmt(uv);$("totalClones").textContent=fmt(clones);
  $("viewsPeriod").textContent=periodLabel;$("clonesPeriod").textContent=periodLabel;
  $("repoCount").textContent=fmt(reposData.length);
- $("repoSub").textContent=reposData.filter(x=>x.status==="OK").length+" with traffic access";
+ $("repoSub").textContent=reposData.filter(x=>x.trafficAvailable).length+" with traffic access";
  $("repoTotal").textContent=reposData.length+" repos";
  $("updated").textContent="Updated "+new Date().toLocaleString()+" · GitHub API data · "+periodLabel;
  $("chartPeriod").textContent="UTC · "+periodLabel;
@@ -151,7 +151,7 @@ function renderRows(){
  const data=reposData.filter(d=>d.repo.name.toLowerCase().includes(q)).sort((a,b)=>b.views-a.views);
  $("repoRows").innerHTML=data.length?data.map(d=>{
   const pill=d.status==="OK"?"ok":d.status==="No recorded traffic"?"":"warn";
-  return '<tr><td><a class="repo-name" href="'+esc(d.repo.html_url)+'/graphs/traffic" target="_blank" rel="noopener">'+esc(d.repo.name)+'</a><div class="repo-meta">'+(d.repo.private?"Private":"Public")+(d.repo.archived?" · Archived":"")+' · '+esc(d.repo.default_branch||"")+'</div></td><td class="num">'+fmt(d.views)+'</td><td class="num">'+fmt(d.uniqueViews)+'</td><td class="num">'+fmt(d.clones)+'</td><td class="num">'+fmt(d.uniqueCloners)+'</td><td><span class="pill '+pill+'">'+esc(d.status)+'</span></td></tr>';
+  return '<tr><td><a class="repo-name" href="'+esc(d.repo.html_url)+'/graphs/traffic" target="_blank" rel="noopener">'+esc(d.repo.name)+'</a><div class="repo-meta">'+(d.repo.private?"Private":"Public")+(d.repo.archived?" · Archived":"")+' · '+esc(d.repo.default_branch||"")+'</div></td><td class="num">'+(d.trafficAvailable?fmt(d.views):"—")+'</td><td class="num">'+(d.trafficAvailable?fmt(d.uniqueViews):"—")+'</td><td class="num">'+(d.trafficAvailable?fmt(d.clones):"—")+'</td><td class="num">'+(d.trafficAvailable?fmt(d.uniqueCloners):"—")+'</td><td><span class="pill '+pill+'">'+esc(d.status)+'</span>'+(d.details&&d.details.length?'<div class="repo-meta">'+esc(d.details.join(" · "))+'</div>':"")+'</td></tr>';
  }).join(""):'<tr><td colspan="6" class="empty">No matching repositories.</td></tr>';
 }
 async function load(){
@@ -166,7 +166,7 @@ async function load(){
   let done=0;
   reposData=await pool(repos,4,async repo=>{const d=await trafficFor(repo);done++;$("status").textContent="Loading traffic: "+done+" / "+repos.length+" repositories…";return d;});
   $("authPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");render();
-  const denied=reposData.filter(d=>d.status==="Access denied"||d.status==="Partial").length;
+  const denied=reposData.filter(d=>!d.trafficAvailable).length;
   $("status").className="status good";$("status").textContent="Loaded "+reposData.length+" repositories."+(denied?" "+denied+" need permission review.":"");
  }catch(e){$("status").className="status error";$("status").textContent=e.message;}
  finally{busy=false;$("connect").disabled=false;$("refresh").disabled=false;}
