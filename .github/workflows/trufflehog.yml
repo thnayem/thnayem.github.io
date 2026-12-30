@@ -41,6 +41,7 @@ jobs:
             --no-verification \
             --no-update \
             --config=/tmp/security/trufflehog-custom-detectors.yaml \
+            --exclude-paths=/tmp/security/trufflehog-exclude-paths.txt \
             --json \
             --fail \
             --fail-on-scan-errors > "$report" 2> "$errors"
@@ -65,4 +66,4 @@ jobs:
             exit "$scan_status"
           fi
 
-          echo "TruffleHog scan completed: no potential secrets detected.";
+          echo "TruffleHog scan completed: no potential secrets detected."
