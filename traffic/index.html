@@ -86,7 +86,8 @@ async function pool(items,limit,fn){
 }
 function zeroSeries(n=14){return Array.from({length:n},(_,i)=>{const d=new Date();d.setUTCHours(0,0,0,0);d.setUTCDate(d.getUTCDate()-(n-1-i));return {date:d.toISOString().slice(0,10),views:0,clones:0,uniqueViews:0,uniqueCloners:0};});}
 async function trafficFor(repo){
- const base="https://api.github.com/repos/"+encodeURIComponent(repo.full_name);
+ const [owner, name] = repo.full_name.split("/");
+ const base="https://api.github.com/repos/"+encodeURIComponent(owner)+"/"+encodeURIComponent(name);
  const out={repo:repo,views:0,uniqueViews:0,clones:0,uniqueCloners:0,viewDays:[],cloneDays:[],referrers:[],paths:[],status:"OK",trafficAvailable:true,details:[]};
  const results=await Promise.allSettled([
   api(base+"/traffic/views?per=day"),
