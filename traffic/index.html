@@ -29,7 +29,7 @@
  <div class="warning">GitHub only provides traffic analytics for the last 14 days. The API requires write access to each repository; repositories without sufficient access may show as unavailable.</div>
 </section>
 <section id="dashboard" class="hidden">
- <div class="section-head"><div><div class="eyebrow">Traffic overview</div><div class="sub" id="updated">—</div></div><div class="tools"><label for="period" class="hint">Period</label><select id="period" class="search" aria-label="Traffic date range"><option value="7">Last 7 days</option><option value="14" selected>Last 14 days</option></select><button id="refresh">↻ Refresh</button><button id="export">↓ Export CSV</button><button id="disconnect">Disconnect</button></div></div>
+ <div class="section-head"><div><div class="eyebrow">Traffic overview</div><div class="sub" id="updated">—</div></div><div class="tools"><span class="pill">Last 14 days</span><button id="refresh">↻ Refresh</button><button id="export">↓ Export CSV</button><button id="disconnect">Disconnect</button></div></div>
  <div class="stats">
   <div class="stat"><div class="label">Total views</div><div class="value" id="totalViews">—</div><div class="note">Across repositories · <span id="viewsPeriod">14 days</span></div></div>
   <div class="stat"><div class="label">Unique views</div><div class="value" id="uniqueViews">—</div><div class="note">Sum of repository uniques*</div></div>
@@ -58,7 +58,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 let token=null, reposData=[], busy=false;
-let selectedDays=14;
+const selectedDays=14;
 const fmt=n=>Number(n||0).toLocaleString();
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function api(url){
@@ -129,29 +129,21 @@ function renderLists(){
  $("paths").innerHTML=pathArr.length?pathArr.map(x=>'<li><span><span>'+esc(x.path)+'</span><div class="small">'+esc(x.repo)+'</div></span><span class="count">'+fmt(x.count)+'</span></li>').join(""):'<li class="empty">No popular paths reported.</li>';
 }
 function render(){
- const longRange=false;
- const daily=zeroSeries(Math.min(selectedDays,14)),byDate={};daily.forEach(d=>byDate[d.date]=d);
+ const daily=zeroSeries(14),byDate={};daily.forEach(d=>byDate[d.date]=d);
  reposData.forEach(d=>{
   d.viewDays.forEach(x=>{const k=(x.timestamp||"").slice(0,10);if(byDate[k]){byDate[k].views+=x.count||0;byDate[k].uniqueViews+=x.uniques||0;}});
   d.cloneDays.forEach(x=>{const k=(x.timestamp||"").slice(0,10);if(byDate[k]){byDate[k].clones+=x.count||0;byDate[k].uniqueCloners+=x.uniques||0;}});
  });
  const views=daily.reduce((s,d)=>s+d.views,0),uv=daily.reduce((s,d)=>s+d.uniqueViews,0),clones=daily.reduce((s,d)=>s+d.clones,0);
  const periodLabel=selectedDays+" days";
- $("totalViews").textContent=longRange?"—":fmt(views);$("uniqueViews").textContent=longRange?"—":fmt(uv);$("totalClones").textContent=longRange?"—":fmt(clones);
+ $("totalViews").textContent=fmt(views);$("uniqueViews").textContent=fmt(uv);$("totalClones").textContent=fmt(clones);
  $("viewsPeriod").textContent=periodLabel;$("clonesPeriod").textContent=periodLabel;
  $("repoCount").textContent=fmt(reposData.length);
  $("repoSub").textContent=reposData.filter(x=>x.status==="OK").length+" with traffic access";
  $("repoTotal").textContent=reposData.length+" repos";
- $("updated").textContent="Updated "+new Date().toLocaleString()+" · "+(longRange?"Historical archive required":"GitHub API data · "+periodLabel);
+ $("updated").textContent="Updated "+new Date().toLocaleString()+" · GitHub API data · "+periodLabel;
  $("chartPeriod").textContent="UTC · "+periodLabel;
- if(longRange){
-  const canvas=$("trafficChart"),ctx=canvas.getContext("2d"),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
-  canvas.width=Math.max(300,rect.width*dpr);canvas.height=Math.max(180,rect.height*dpr);ctx.scale(dpr,dpr);ctx.clearRect(0,0,rect.width,rect.height);
-  ctx.fillStyle="#d29922";ctx.textAlign="center";ctx.font="600 14px system-ui";
-  ctx.fillText("Historical archive required",rect.width/2,rect.height/2-8);
-  ctx.fillStyle="#9198a1";ctx.font="12px system-ui";
-  ctx.fillText("GitHub's traffic API only returns the most recent 14 days.",rect.width/2,rect.height/2+16);
- }else renderChart(daily);
+ renderChart(daily);
  renderLists();renderRows();
 }
 function renderRows(){
@@ -183,7 +175,6 @@ $("connect").addEventListener("click",()=>{const t=$("token").value.trim();if(!t
 $("refresh").addEventListener("click",load);
 $("disconnect").addEventListener("click",()=>{token=null;reposData=[];$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden");$("status").className="status";$("status").textContent="Disconnected. Token cleared from page memory.";});
 $("filter").addEventListener("input",renderRows);
-$("period").addEventListener("change",()=>{selectedDays=Number($("period").value);if(reposData.length)render();});
 $("export").addEventListener("click",()=>{
  const suffix=selectedDays+"d";
  const header=["repository","visibility","views_"+suffix,"unique_views_"+suffix,"clones_"+suffix,"unique_cloners_"+suffix,"status"];
