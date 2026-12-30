@@ -72,24 +72,25 @@ function dateRange(){const n=Number($("range").value),end=new Date();end.setDate
 async function googleFetch(url,options={}){const r=await fetch(url,{...options,headers:{Authorization:"Bearer "+accessToken,"Content-Type":"application/json",...(options.headers||{})}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error?.message||("Google API returned "+r.status));return j}
 async function gsc(dimensions,range){const url="https://www.googleapis.com/webmasters/v3/sites/"+encodeURIComponent(cfg.siteUrl)+"/searchAnalytics/query";return googleFetch(url,{method:"POST",body:JSON.stringify({startDate:range.start,endDate:range.end,dimensions,rowLimit:1000})})}
 async function ga(dimensions,metrics,range){const url="https://analyticsdata.googleapis.com/v1beta/properties/"+encodeURIComponent(cfg.propertyId)+":runReport";return googleFetch(url,{method:"POST",body:JSON.stringify({dateRanges:[{startDate:range.start,endDate:range.end}],dimensions:dimensions.map(name=>({name})),metrics:metrics.map(name=>({name})),limit:100})})}
-function val(row,i){return row?.metricValues?.[i]?.value??"0"}function dim(row,i){return row?.dimensionValues?.[i]?.value??""}
+function val(row,i){return row?.metricValues?.[i]?.value??"0"}function dim(row,i){return row?.dimensionValues?.[i]?.value??""}function gscDim(row,i){return row?.keys?.[i]??""}function gscNum(row,key){return Number(row?.[key]??0)}
 function renderList(id,rows,format){$(id).innerHTML=rows.length?rows.map(format).join(""):'<li class="empty">No data reported for this period.</li>'}
 function renderTable(id,rows,cols){$(id).innerHTML=rows.length?rows.map(r=>"<tr>"+cols.map((c,i)=>"<td"+(i?" class=\"num\"":"")+">"+esc(c(r))+"</td>").join("")+"</tr>").join(""):'<tr><td colspan="'+cols.length+'" class="empty">No data reported for this period.</td></tr>'}
 function chart(users,clicks){const c=$("trend"),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=Math.max(300,r.width*d);c.height=Math.max(180,r.height*d);const x=c.getContext("2d");x.scale(d,d);const w=r.width,h=r.height,p={l:42,r:12,t:12,b:28},cw=w-p.l-p.r,ch=h-p.t-p.b,max=Math.max(1,...users.map(z=>z.v),...clicks.map(z=>z.v));x.clearRect(0,0,w,h);x.font="11px system-ui";x.fillStyle="#9198a1";x.strokeStyle="#30363d";for(let i=0;i<5;i++){let y=p.t+ch*i/4;x.beginPath();x.moveTo(p.l,y);x.lineTo(w-p.r,y);x.stroke();x.fillText(fmt(Math.round(max*(4-i)/4)),2,y+4)}const draw=(a,color)=>{if(!a.length)return;x.beginPath();a.forEach((z,i)=>{let xx=p.l+(a.length<2?0:i*cw/(a.length-1)),yy=p.t+ch-z.v/max*ch;i?x.lineTo(xx,yy):x.moveTo(xx,yy)});x.strokeStyle=color;x.lineWidth=2.2;x.stroke()};draw(users,"#58a6ff");draw(clicks,"#3fb950");users.forEach((z,i)=>{if(i%Math.ceil(users.length/7)===0||i===users.length-1){let xx=p.l+(users.length<2?0:i*cw/(users.length-1));x.fillStyle="#9198a1";x.fillText(z.d.slice(5),xx-14,h-6)}})}
-async function refresh(){if(!accessToken||busy)return;busy=true;$("refresh").disabled=true;say("Fetching GA4 and Search Console reports…");try{const range=dateRange();const [overview,byDate,organic,channels,countries,pages,queries]=await Promise.all([
+async function refresh(){if(!accessToken||busy)return;busy=true;$("refresh").disabled=true;say("Fetching GA4 and Search Console reports…");try{const range=dateRange();const [overview,byDate,organic,channels,countries,pages,queries,searchSummary]=await Promise.all([
 ga([],["activeUsers","sessions","screenPageViews"],range),
 ga(["date"],["activeUsers"],range),
 ga(["sessionDefaultChannelGroup"],["sessions"],range),
 ga(["sessionDefaultChannelGroup"],["sessions"],range),
 ga(["country"],["activeUsers"],range),
 ga(["pagePath"],["screenPageViews","activeUsers"],range),
-gsc(["query"],range)
+gsc(["query"],range),
+gsc([],range)
 ]);const m=overview.rows?.[0]?.metricValues||[];$("users").textContent=fmt(m[0]?.value);$("sessions").textContent=fmt(m[1]?.value);$("pageviews").textContent=fmt(m[2]?.value);
-const q=queries.rows||[],clicks=q.reduce((s,r)=>s+Number(val(r,0)),0),impressions=q.reduce((s,r)=>s+Number(val(r,1)),0),ctr=impressions?clicks/impressions*100:0,position=q.length?q.reduce((s,r)=>s+Number(val(r,3))*Number(val(r,1)),0)/Math.max(1,impressions):0;
+const q=queries.rows||[],summary=searchSummary.rows?.[0]||{},clicks=gscNum(summary,"clicks"),impressions=gscNum(summary,"impressions"),ctr=impressions?gscNum(summary,"ctr")*100:0,position=impressions?gscNum(summary,"position"):0;
 $("clicks").textContent=fmt(clicks);$("impressions").textContent=fmt(impressions);$("ctr").textContent=impressions?ctr.toFixed(2)+"%":"—";$("position").textContent=impressions?position.toFixed(1):"—";
 const organicSessions=(organic.rows||[]).filter(r=>/organic search/i.test(dim(r,0))).reduce((s,r)=>s+Number(val(r,0)),0);$("organic").textContent=fmt(organicSessions);
-const daily=(byDate.rows||[]).map(r=>({d:dim(r,0).replace(/^(\d{4})(\d{2})(\d{2})$/,"$1-$2-$3"),v:Number(val(r,0))}));const gscDates=await gsc(["date"],range);const gd=(gscDates.rows||[]).map(r=>({d:dim(r,0),v:Number(val(r,0))}));chart(daily,gd);
-renderTable("queries",q.slice(0,12),[r=>dim(r,0),r=>fmt(val(r,0)),r=>fmt(val(r,1)),r=>Number(val(r,3)).toFixed(1)]);
+const daily=(byDate.rows||[]).map(r=>({d:dim(r,0).replace(/^(\d{4})(\d{2})(\d{2})$/,"$1-$2-$3"),v:Number(val(r,0))}));const gscDates=await gsc(["date"],range);const gd=(gscDates.rows||[]).map(r=>({d:gscDim(r,0),v:gscNum(r,"clicks")}));chart(daily,gd);
+renderTable("queries",q.slice(0,12),[r=>gscDim(r,0),r=>fmt(gscNum(r,"clicks")),r=>fmt(gscNum(r,"impressions")),r=>gscNum(r,"position").toFixed(1)]);
 renderTable("pages",(pages.rows||[]).slice(0,12),[r=>dim(r,0),r=>fmt(val(r,0)),r=>fmt(val(r,1))]);
 renderList("countries",(countries.rows||[]).slice(0,10),r=>'<li><span>'+esc(dim(r,0))+'</span><b>'+fmt(val(r,0))+'</b></li>');
 renderList("channels",(channels.rows||[]).slice(0,10),r=>'<li><span>'+esc(dim(r,0))+'</span><b>'+fmt(val(r,0))+'</b></li>');
