@@ -74,7 +74,7 @@ async function listRepos(){
   page++;
   if(page>20)break;
  }
- return all.filter(r=>r.owner&&r.owner.login.toLowerCase()==="thnayem"&&!r.archived);
+ return all.filter(r=>r.owner&&r.owner.login.toLowerCase()==="thnayem");
 }
 async function pool(items,limit,fn){
  let next=0,results=new Array(items.length);
@@ -144,7 +144,7 @@ function renderRows(){
  const data=reposData.filter(d=>d.repo.name.toLowerCase().includes(q)).sort((a,b)=>b.views-a.views);
  $("repoRows").innerHTML=data.length?data.map(d=>{
   const pill=d.status==="OK"?"ok":d.status==="No recorded traffic"?"":"warn";
-  return '<tr><td><a class="repo-name" href="'+esc(d.repo.html_url)+'/graphs/traffic" target="_blank" rel="noopener">'+esc(d.repo.name)+'</a><div class="repo-meta">'+(d.repo.private?"Private":"Public")+' · '+esc(d.repo.default_branch||"")+'</div></td><td class="num">'+fmt(d.views)+'</td><td class="num">'+fmt(d.uniqueViews)+'</td><td class="num">'+fmt(d.clones)+'</td><td class="num">'+fmt(d.uniqueCloners)+'</td><td><span class="pill '+pill+'">'+esc(d.status)+'</span></td></tr>';
+  return '<tr><td><a class="repo-name" href="'+esc(d.repo.html_url)+'/graphs/traffic" target="_blank" rel="noopener">'+esc(d.repo.name)+'</a><div class="repo-meta">'+(d.repo.private?"Private":"Public")+(d.repo.archived?" · Archived":"")+' · '+esc(d.repo.default_branch||"")+'</div></td><td class="num">'+fmt(d.views)+'</td><td class="num">'+fmt(d.uniqueViews)+'</td><td class="num">'+fmt(d.clones)+'</td><td class="num">'+fmt(d.uniqueCloners)+'</td><td><span class="pill '+pill+'">'+esc(d.status)+'</span></td></tr>';
  }).join(""):'<tr><td colspan="6" class="empty">No matching repositories.</td></tr>';
 }
 async function load(){
