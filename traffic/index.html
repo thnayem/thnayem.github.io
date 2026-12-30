@@ -29,15 +29,15 @@
  <div class="warning">GitHub only provides traffic analytics for the last 14 days. The API requires write access to each repository; repositories without sufficient access may show as unavailable.</div>
 </section>
 <section id="dashboard" class="hidden">
- <div class="section-head"><div><div class="eyebrow">Traffic overview</div><div class="sub" id="updated">—</div></div><div class="tools"><button id="refresh">↻ Refresh</button><button id="export">↓ Export CSV</button><button id="disconnect">Disconnect</button></div></div>
+ <div class="section-head"><div><div class="eyebrow">Traffic overview</div><div class="sub" id="updated">—</div></div><div class="tools"><label for="period" class="hint">Period</label><select id="period" class="search" aria-label="Traffic date range"><option value="7">Last 7 days</option><option value="14" selected>Last 14 days</option><option value="30">Last 30 days</option><option value="180">Last 180 days</option><option value="365">Last 365 days</option></select><button id="refresh">↻ Refresh</button><button id="export">↓ Export CSV</button><button id="disconnect">Disconnect</button></div></div>
  <div class="stats">
-  <div class="stat"><div class="label">Total views</div><div class="value" id="totalViews">—</div><div class="note">Across repositories · 14 days</div></div>
+  <div class="stat"><div class="label">Total views</div><div class="value" id="totalViews">—</div><div class="note">Across repositories · <span id="viewsPeriod">14 days</span></div></div>
   <div class="stat"><div class="label">Unique views</div><div class="value" id="uniqueViews">—</div><div class="note">Sum of repository uniques*</div></div>
-  <div class="stat"><div class="label">Total clones</div><div class="value" id="totalClones">—</div><div class="note">Across repositories · 14 days</div></div>
+  <div class="stat"><div class="label">Total clones</div><div class="value" id="totalClones">—</div><div class="note">Across repositories · <span id="clonesPeriod">14 days</span></div></div>
   <div class="stat"><div class="label">Repositories</div><div class="value" id="repoCount">—</div><div class="note" id="repoSub">Owned repositories</div></div>
  </div>
  <section class="panel">
-  <div class="section-head"><h2>Daily traffic · All repositories</h2><span class="pill">UTC · Last 14 days</span></div>
+  <div class="section-head"><h2>Daily traffic · All repositories</h2><span class="pill" id="chartPeriod">UTC · Last 14 days</span></div>
   <div class="chart-wrap"><canvas id="trafficChart" aria-label="Daily views and clones chart"></canvas></div>
   <div class="legend"><span><i class="dot" style="background:#58a6ff"></i>Views</span><span><i class="dot" style="background:#3fb950"></i>Clones</span></div>
  </section>
@@ -58,6 +58,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 let token=null, reposData=[], busy=false;
+let selectedDays=14;
 const fmt=n=>Number(n||0).toLocaleString();
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function api(url){
@@ -83,7 +84,7 @@ async function pool(items,limit,fn){
  });
  await Promise.all(workers);return results;
 }
-function zeroSeries(){return Array.from({length:14},(_,i)=>{const d=new Date();d.setUTCHours(0,0,0,0);d.setUTCDate(d.getUTCDate()-(13-i));return {date:d.toISOString().slice(0,10),views:0,clones:0};});}
+function zeroSeries(n=14){return Array.from({length:n},(_,i)=>{const d=new Date();d.setUTCHours(0,0,0,0);d.setUTCDate(d.getUTCDate()-(n-1-i));return {date:d.toISOString().slice(0,10),views:0,clones:0,uniqueViews:0,uniqueCloners:0};});}
 async function trafficFor(repo){
  const base="https://api.github.com/repos/"+encodeURIComponent(repo.full_name);
  const out={repo:repo,views:0,uniqueViews:0,clones:0,uniqueCloners:0,viewDays:[],cloneDays:[],referrers:[],paths:[],status:"OK"};
@@ -128,16 +129,30 @@ function renderLists(){
  $("paths").innerHTML=pathArr.length?pathArr.map(x=>'<li><span><span>'+esc(x.path)+'</span><div class="small">'+esc(x.repo)+'</div></span><span class="count">'+fmt(x.count)+'</span></li>').join(""):'<li class="empty">No popular paths reported.</li>';
 }
 function render(){
- const views=reposData.reduce((s,d)=>s+d.views,0),uv=reposData.reduce((s,d)=>s+d.uniqueViews,0),clones=reposData.reduce((s,d)=>s+d.clones,0);
- $("totalViews").textContent=fmt(views);$("uniqueViews").textContent=fmt(uv);$("totalClones").textContent=fmt(clones);$("repoCount").textContent=fmt(reposData.length);
- $("repoSub").textContent=reposData.filter(x=>x.status==="OK").length+" with traffic access";$("repoTotal").textContent=reposData.length+" repos";
- $("updated").textContent="Updated "+new Date().toLocaleString()+" · GitHub retains 14 days";
- const daily=zeroSeries(),byDate={};daily.forEach(d=>byDate[d.date]=d);
+ const longRange=selectedDays>14;
+ const daily=zeroSeries(Math.min(selectedDays,14)),byDate={};daily.forEach(d=>byDate[d.date]=d);
  reposData.forEach(d=>{
-  d.viewDays.forEach(x=>{const k=(x.timestamp||"").slice(0,10);if(byDate[k])byDate[k].views+=x.count||0;});
-  d.cloneDays.forEach(x=>{const k=(x.timestamp||"").slice(0,10);if(byDate[k])byDate[k].clones+=x.count||0;});
+  d.viewDays.forEach(x=>{const k=(x.timestamp||"").slice(0,10);if(byDate[k]){byDate[k].views+=x.count||0;byDate[k].uniqueViews+=x.uniques||0;}});
+  d.cloneDays.forEach(x=>{const k=(x.timestamp||"").slice(0,10);if(byDate[k]){byDate[k].clones+=x.count||0;byDate[k].uniqueCloners+=x.uniques||0;}});
  });
- renderChart(daily);renderLists();renderRows();
+ const views=daily.reduce((s,d)=>s+d.views,0),uv=daily.reduce((s,d)=>s+d.uniqueViews,0),clones=daily.reduce((s,d)=>s+d.clones,0);
+ const periodLabel=selectedDays+" days";
+ $("totalViews").textContent=longRange?"—":fmt(views);$("uniqueViews").textContent=longRange?"—":fmt(uv);$("totalClones").textContent=longRange?"—":fmt(clones);
+ $("viewsPeriod").textContent=periodLabel;$("clonesPeriod").textContent=periodLabel;
+ $("repoCount").textContent=fmt(reposData.length);
+ $("repoSub").textContent=reposData.filter(x=>x.status==="OK").length+" with traffic access";
+ $("repoTotal").textContent=reposData.length+" repos";
+ $("updated").textContent="Updated "+new Date().toLocaleString()+" · "+(longRange?"Historical archive required":"GitHub API data · "+periodLabel);
+ $("chartPeriod").textContent="UTC · "+periodLabel;
+ if(longRange){
+  const canvas=$("trafficChart"),ctx=canvas.getContext("2d"),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  canvas.width=Math.max(300,rect.width*dpr);canvas.height=Math.max(180,rect.height*dpr);ctx.scale(dpr,dpr);ctx.clearRect(0,0,rect.width,rect.height);
+  ctx.fillStyle="#d29922";ctx.textAlign="center";ctx.font="600 14px system-ui";
+  ctx.fillText("Historical archive required",rect.width/2,rect.height/2-8);
+  ctx.fillStyle="#9198a1";ctx.font="12px system-ui";
+  ctx.fillText("GitHub's traffic API only returns the most recent 14 days.",rect.width/2,rect.height/2+16);
+ }else renderChart(daily);
+ renderLists();renderRows();
 }
 function renderRows(){
  const q=$("filter").value.toLowerCase();
@@ -168,13 +183,15 @@ $("connect").addEventListener("click",()=>{const t=$("token").value.trim();if(!t
 $("refresh").addEventListener("click",load);
 $("disconnect").addEventListener("click",()=>{token=null;reposData=[];$("dashboard").classList.add("hidden");$("authPanel").classList.remove("hidden");$("status").className="status";$("status").textContent="Disconnected. Token cleared from page memory.";});
 $("filter").addEventListener("input",renderRows);
+$("period").addEventListener("change",()=>{selectedDays=Number($("period").value);if(reposData.length)render();});
 $("export").addEventListener("click",()=>{
- const header=["repository","visibility","views_14d","unique_views_14d","clones_14d","unique_cloners_14d","status"];
- const rows=reposData.map(d=>[d.repo.full_name,d.repo.private?"private":"public",d.views,d.uniqueViews,d.clones,d.uniqueCloners,d.status]);
+ const suffix=selectedDays+"d";
+ const header=["repository","visibility","views_"+suffix,"unique_views_"+suffix,"clones_"+suffix,"unique_cloners_"+suffix,"status"];
+ const rows=reposData.map(d=>[d.repo.full_name,d.repo.private?"private":"public",selectedDays>14?"":d.views,selectedDays>14?"":d.uniqueViews,selectedDays>14?"":d.clones,selectedDays>14?"":d.uniqueCloners,d.status]);
  const csv=[header,...rows].map(row=>row.map(v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="github-repository-traffic.csv";a.click();URL.revokeObjectURL(url);
 });
-window.addEventListener("resize",()=>{if(! $("dashboard").classList.contains("hidden")&&reposData.length)renderChart((function(){const d=zeroSeries(),m={};d.forEach(x=>m[x.date]=x);reposData.forEach(r=>{r.viewDays.forEach(x=>{const k=(x.timestamp||"").slice(0,10);if(m[k])m[k].views+=x.count||0;});r.cloneDays.forEach(x=>{const k=(x.timestamp||"").slice(0,10);if(m[k])m[k].clones+=x.count||0;});});return d;})());});
+window.addEventListener("resize",()=>{if(!$("dashboard").classList.contains("hidden")&&reposData.length)render();});
 })();
 </script>
 </body>
